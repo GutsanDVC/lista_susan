@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Lista de Deseos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+</head>
+<body class="admin-body">
+  <!-- ========== BARRA LATERAL ========== -->
+  <aside class="sidebar">
+    <div class="sidebar__header">
+      <h2 class="sidebar__title">🔧 Admin Panel</h2>
+      <a href="index.html" class="sidebar__back">← Volver a la lista</a>
+    </div>
+    <nav class="sidebar__nav">
+      <button class="sidebar__btn sidebar__btn--active" data-tab="list">📋 Mis Deseos</button>
+      <button class="sidebar__btn" data-tab="add">➕ Agregar Deseo</button>
+      <button class="sidebar__btn" data-tab="import-export">📁 Importar / Exportar</button>
+    </nav>
+  </aside>
+
+  <!-- ========== CONTENIDO PRINCIPAL ========== -->
+  <main class="admin-main">
+
+    <!-- ---- Tab: Lista de deseos ---- -->
+    <section id="tab-list" class="admin-tab active">
+      <div class="admin-tab__header">
+        <h2>Mis Deseos</h2>
+        <span id="wish-count" class="badge">0</span>
+      </div>
+      <div id="admin-list" class="admin-list"></div>
+      <div id="admin-empty" class="empty-state hidden">
+        <div class="empty-state__icon">📭</div>
+        <p>No hay deseos aún. ¡Agrega el primero!</p>
+      </div>
+    </section>
+
+    <!-- ---- Tab: Agregar deseo ---- -->
+    <section id="tab-add" class="admin-tab">
+      <h2>Agregar Nuevo Deseo</h2>
+      <form id="wish-form" class="wish-form">
+        <div class="form-group">
+          <label for="wish-url">🔗 Link del producto</label>
+          <input type="url" id="wish-url" placeholder="https://ejemplo.com/producto" required>
+          <small class="form-hint">Pega el link y se intentará obtener la info automáticamente</small>
+        </div>
+        <button type="button" id="fetch-btn" class="btn btn--secondary">
+          🔍 Obtener info del link
+        </button>
+
+        <div id="preview-section" class="preview-section hidden">
+          <h3>Vista previa</h3>
+          <div class="preview-card">
+            <img id="preview-image" class="preview-card__image" src="" alt="Preview">
+            <div class="preview-card__info">
+              <p id="preview-site" class="preview-card__site"></p>
+              <p id="preview-title" class="preview-card__title"></p>
+              <p id="preview-description" class="preview-card__description"></p>
+              <p id="preview-url" class="preview-card__url"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="wish-title">📝 Nombre del deseo</label>
+          <input type="text" id="wish-title" placeholder="Nombre del producto" required>
+        </div>
+        <div class="form-group">
+          <label for="wish-image">🖼️ URL de la imagen (opcional)</label>
+          <input type="url" id="wish-image" placeholder="https://ejemplo.com/imagen.jpg">
+          <small class="form-hint">Si el link no carga imagen, pega una aquí</small>
+        </div>
+        <div class="form-group">
+          <label for="wish-description">📄 Descripción (opcional)</label>
+          <textarea id="wish-description" rows="3" placeholder="Alguna nota adicional..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="wish-priority">⭐ Prioridad</label>
+          <select id="wish-priority">
+            <option value="low">Baja</option>
+            <option value="medium" selected>Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary">✅ Agregar a mi lista</button>
+      </form>
+    </section>
+
+    <!-- ---- Tab: Importar / Exportar ---- -->
+    <section id="tab-import-export" class="admin-tab">
+      <h2>Importar / Exportar Datos</h2>
+      <div class="ie-section">
+        <h3>📤 Exportar</h3>
+        <p>Descarga tu lista actual como archivo JSON.</p>
+        <button id="export-btn" class="btn btn--primary">Descargar JSON</button>
+      </div>
+      <div class="ie-section">
+        <h3>📥 Importar</h3>
+        <p>Carga un archivo JSON para reemplazar la lista actual.</p>
+        <div class="import-area">
+          <input type="file" id="import-file" accept=".json" class="file-input">
+          <label for="import-file" class="file-label">Seleccionar archivo JSON</label>
+        </div>
+        <button id="import-btn" class="btn btn--secondary" disabled>Importar datos</button>
+        <p id="import-status" class="import-status hidden"></p>
+      </div>
+      <div class="ie-section ie-section--danger">
+        <h3>🗑️ Zona de peligro</h3>
+        <p>Esto eliminará todos los deseos de la lista.</p>
+        <button id="clear-btn" class="btn btn--danger">Borrar todo</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== MODAL EDITAR ========== -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal__overlay"></div>
+    <div class="modal__content modal__content--form">
+      <button class="modal__close" id="edit-modal-close">&times;</button>
+      <h2>Editar Deseo</h2>
+      <form id="edit-form" class="wish-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label for="edit-title">📝 Nombre</label>
+          <input type="text" id="edit-title" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-url">🔗 Link</label>
+          <input type="url" id="edit-url">
+        </div>
+        <div class="form-group">
+          <label for="edit-image">🖼️ URL de imagen</label>
+          <input type="url" id="edit-image">
+        </div>
+        <div class="form-group">
+          <label for="edit-description">📄 Descripción</label>
+          <textarea id="edit-description" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="edit-priority">⭐ Prioridad</label>
+          <select id="edit-priority">
+            <option value="low">Baja</option>
+            <option value="medium">Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary">💾 Guardar cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

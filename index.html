@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Lista de Deseos de Cumpleaños</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header__content">
+      <h1 class="header__title">🎂 Mi Lista de Cumpleaños</h1>
+      <p class="header__subtitle">Estas son las cosas que me encantaría recibir</p>
+    </div>
+  </header>
+
+  <!-- ========== CONTENIDO PRINCIPAL ========== -->
+  <main class="main">
+    <!-- Estado vacío -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-state__icon">🎁</div>
+      <h2 class="empty-state__title">La lista está vacía</h2>
+      <p class="empty-state__text">Aún no hay deseos en la lista. ¡Vuelve pronto!</p>
+    </div>
+
+    <!-- Grid de deseos -->
+    <div id="wishes-grid" class="wishes-grid"></div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>Hecho con amor para mi cumpleaños 🎉</p>
+  </footer>
+
+  <!-- ========== MODAL DETALLE ========== -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="modal-close">&times;</button>
+      <img id="modal-image" class="modal__image" src="" alt="">
+      <h2 id="modal-title" class="modal__title"></h2>
+      <p id="modal-description" class="modal__description"></p>
+      <a id="modal-link" class="modal__link" href="#" target="_blank" rel="noopener noreferrer">
+        Ir a la tienda ↗
+      </a>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "seed-1",
+    "title": "Audífonos Bluetooth Sony WH-1000XM5",
+    "url": "https://www.sony.com/es/electronics/auriculares/wh-1000xm5",
+    "image": "",
+    "description": "Los audífonos con mejor cancelación de ruido del mercado.",
+    "priority": "high",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "seed-2",
+    "title": "Set de LEGO Botanical Collection",
+    "url": "https://www.lego.com/es-es/collections/botanical-collection",
+    "image": "",
+    "description": "La colección de plantas de LEGO. Relax y diversión.",
+    "priority": "medium",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "seed-3",
+    "title": "Kindle Paperwhite",
+    "url": "https://www.amazon.com/kindle-paperwhite",
+    "image": "",
+    "description": "Para leer en la playa sin que se me dañe un libro.",
+    "priority": "low",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  }
+]
